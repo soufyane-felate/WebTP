@@ -75,7 +75,7 @@
     </div>
 
     <div id="box" class="box"></div>
-    <button onclick="changeColor()">Changer couleur</button>
+    <button >Changer couleur</button>
 </div>
 
 <!-- Exercice 2 -->
@@ -150,58 +150,13 @@
 <script>
     // Exercice 1
 
-
-    function changeColor() {
-        const box = document.getElementById('box');
-        const colors = ['#ff9999', '#99ff99', '#9999ff', '#ffff99', '#ff99ff', '#99ffff'];
-        const randomColor = colors[Math.floor(Math.random() * colors.length)];
-        box.style.backgroundColor = randomColor;
-    }
     // Exercice 2
 
-    function hideText() {
-        const text = document.getElementById('text1');
-        text.style.display = 'none';
-    }
     // Exercice 3
-    function toggleText() {
-        const text = document.getElementById('text2');
-        if (text.style.display === 'none') {
-            text.style.display = 'block';
-        } else {
-            text.style.display = 'none';
-        }
-    }
+
     // Exercice 4
-    function modifyLastItem() {
-        const list = document.getElementById('list');
-        const lastItem = list.lastElementChild;
-        lastItem.textContent = 'JavaScript (modifié)';
-    }
 
     // Exercice 5
-    function calculate(operation) {
-        const a = parseFloat(document.getElementById('a').value);
-        const b = parseFloat(document.getElementById('b').value);
-        let result = 0;
-
-        switch (operation) {
-            case '+':
-                result = a + b;
-                break;
-            case '-':
-                result = a - b;
-                break;
-            case '×':
-                result = a * b;
-                break;
-            case '÷':
-                result = b !== 0 ? a / b : 'Erreur : Division par zéro';
-                break;
-        }
-
-        document.getElementById('result').textContent = result;
-    }
 
 </script>
 
