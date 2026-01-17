@@ -103,7 +103,7 @@
     </div>
 
     <p id="text2">Je suis visible ou caché.</p>
-    <button >Toggle</button>
+    <button onclick="toggleText()" >Toggle</button>
 </div>
 
 <!-- Exercice 4 -->
@@ -122,7 +122,7 @@
         <li>JavaScript</li>
     </ul>
 
-    <button >Modifier le dernier élément</button>
+    <button onclick="modifyLastItem()">Modifier le dernier élément</button>
 </div>
 
 <!-- Exercice 5 -->
@@ -139,10 +139,10 @@
     <input type="number" id="a" placeholder="Nombre A">
     <input type="number" id="b" placeholder="Nombre B"><br>
 
-    <button >+</button>
-    <button >-</button>
-    <button >×</button>
-    <button >÷</button>
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">×</button>
+    <button onclick="calculate('/')">÷</button>
 
     <p>Résultat : <strong><span id="result">0</span></strong></p>
 </div>
@@ -183,7 +183,13 @@
     function calculate(operation) {
         const a = parseFloat(document.getElementById('a').value);
         const b = parseFloat(document.getElementById('b').value);
-        let result = 0;
+
+        if (Number.isNaN(a) || Number.isNaN(b)) {
+            document.getElementById('result').textContent = 'Erreur : Entrez des nombres valides';
+            return;
+        }
+
+        let result;
 
         switch (operation) {
             case '+':
@@ -192,12 +198,16 @@
             case '-':
                 result = a - b;
                 break;
+            case '*':
             case '×':
                 result = a * b;
                 break;
+            case '/':
             case '÷':
                 result = b !== 0 ? a / b : 'Erreur : Division par zéro';
                 break;
+            default:
+                result = 'Erreur : Opération inconnue';
         }
 
         document.getElementById('result').textContent = result;

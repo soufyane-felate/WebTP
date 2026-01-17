@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>TP JavaScript – Exercices de base</title>
+    <title>TP 3 JavaScript – Exercices de base</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
@@ -75,7 +75,7 @@
     </div>
 
     <div id="box" class="box"></div>
-    <button >Changer couleur</button>
+    <button onclick="changeColor()">Changer couleur</button>
 </div>
 
 <!-- Exercice 2 -->
@@ -89,7 +89,7 @@
     </div>
 
     <p id="text1">Ce texte peut être caché.</p>
-    <button >Hide</button>
+    <button onclick="hideText()">Hide</button>
 </div>
 
 <!-- Exercice 3 -->
@@ -103,7 +103,7 @@
     </div>
 
     <p id="text2">Je suis visible ou caché.</p>
-    <button >Toggle</button>
+    <button onclick="toggleText()">Toggle</button>
 </div>
 
 <!-- Exercice 4 -->
@@ -122,7 +122,7 @@
         <li>JavaScript</li>
     </ul>
 
-    <button >Modifier le dernier élément</button>
+    <button onclick="modifyLastItem()" >Modifier le dernier élément</button>
 </div>
 
 <!-- Exercice 5 -->
@@ -139,24 +139,89 @@
     <input type="number" id="a" placeholder="Nombre A">
     <input type="number" id="b" placeholder="Nombre B"><br>
 
-    <button >+</button>
-    <button >-</button>
-    <button >×</button>
-    <button >÷</button>
+  
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">×</button>
+    <button onclick="calculate('/')">÷</button>
 
     <p>Résultat : <strong><span id="result">0</span></strong></p>
 </div>
 
 <script>
     // Exercice 1
+    function changeColor(){
+       const box =document.getElementById('box');
+        const colors = ['#ff9999', '#99ff99', '#9999ff', '#ffff99', '#ff99ff', '#99ffff'];
 
+       const change=colors[Math.floor(Math.random()*colors.length)];
+        box.style.backgroundColor=change;
+
+    }
+  
     // Exercice 2
 
+    function hideText(){
+        const text1=document.getElementById('text1');
+        text1.style.display='none';
+    }
+
     // Exercice 3
+    function toggleText(){
+        const text2=document.getElementById('text2');
+
+        if(text2.style.display==='none'){
+            text2.style.display='block'
+        }
+        else{
+             text2.style.display='none'
+
+        }
+    }
 
     // Exercice 4
+    function modifyLastItem(){
+        const list =document.getElementById('list');
+        const li=list.lastElementChild;
+
+        li.textContent='JavaScript (modifié)';
+    }
 
     // Exercice 5
+    function calculate(operation){
+
+        const a = document.getElementById('a');
+        const b = document.getElementById('b');
+        const result = document.getElementById('result');
+
+        if(Number.isNaN(a)||Number.isNaN(b)){
+            result.textContent='Entrée invalide';
+            return;
+        }
+
+        let res;
+        switch(operation){
+            case '+':
+                res=Number(a.value)+Number(b.value);
+                break;
+            case '-':
+                res=Number(a.value)-Number(b.value);
+                break;
+            case '*':
+                res=Number(a.value)*Number(b.value);
+                break;
+            case '/':
+                if(Number(b.value)===0){
+                    result.textContent='Division par zéro impossible';
+                    return;
+                }
+                res=Number(a.value)/Number(b.value);
+                break;
+        }
+
+        result.textContent=res;
+
+    }
 
 </script>
 
