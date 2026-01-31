@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulaire d'inscription étudiant</title>
+    <style>
+
+      h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #333;
+        text-align: center;
+      }
+
+      form {
+        max-width: 800px;
+        background: white;
+        padding: 0;
+      }
+
+      fieldset {
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+        padding: 20px;
+        background: white;
+      }
+
+      legend {
+        font-weight: bold;
+        padding: 0 10px;
+        color: #333;
+        font-size: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #333;
+        font-weight: normal;
+      }
+
+      p {
+        margin: -10px 0 15px 0;
+        font-size: 12px;
+        color: #666;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="date"],
+      input[type="datetime-local"],
+      input[type="month"],
+      input[type="week"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 2px;
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+
+      input[type="color"] {
+        width: 100%;
+        height: 13px;
+        border: 1px solid #ccc;
+        border-radius: 2px;
+        cursor: pointer;
+        margin-bottom: 15px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      input[type="file"] {
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .personal-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .personal-info > div {
+        display: flex;
+        flex-direction: column;
+      }
+      .date-info{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .radio-group,
+      .checkbox-group {
+        margin-bottom: 15px;
+      }
+
+      .radio-group label,
+      .checkbox-group label {
+        display: inline;
+        margin-right: 15px;
+        font-weight: normal;
+      }
+
+      .radio-group input[type="radio"],
+      .checkbox-group input[type="checkbox"] {
+        width: auto;
+        margin-right: 5px;
+        margin-bottom: 0;
+      }
+
+      .checkbox-inline {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .checkbox-inline input[type="checkbox"] {
+        width: auto;
+        margin-right: 10px;
+        margin-bottom: 0;
+      }
+
+      .checkbox-inline label {
+        margin-bottom: 0;
+      }
+
+      textarea {
+        resize: vertical;
+        font-family: Arial, sans-serif;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-right: 10px;
+        background: white;
+      }
+
+      .btn:hover {
+        background: #f0f0f0;
+      }
+
+      .button-group {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Formulaire d'inscription étudiant</h1>
+    <form>
+      <fieldset>
+        <legend>Informations personnelles</legend>
+        <div class="personal-info">
+          <div>
+            <label for="name">Nom complet</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="EX : Issam Rajab"
+            />
+          </div>
+
+          <div>
+            <label for="cne">Code étudiant / CNE</label>
+            <input
+              type="text"
+              id="cne"
+              name="cne"
+              placeholder="EX : D123456789"
+            />
+            <p>6 à 15 caractères alphanumériques</p>
+          </div>
+
+          <div>
+            <label for="email">Email institutionnel</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="EX : prenom.nom@ecole.main"
+            />
+          </div>
+
+          <div>
+            <label for="password">Mot de passe du compte</label>
+            <input type="password" id="password" name="password" />
+          </div>
+
+          <div>
+            <label for="telephone">Téléphone</label>
+            <input
+              type="tel"
+              id="telephone"
+              name="telephone"
+              placeholder="EX : +212 6XXXXXXXX"
+            />
+          </div>
+
+          <div>
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" />
+          </div>
+
+          <div style="grid-column: 1 / -1;">
+            <label for="portfolio">Portfolio / Linkedin (optionnel)</label>
+            <input
+              type="text"
+              id="portfolio"
+              name="portfolio"
+              placeholder="EX : https://linkedin.com/in/..."
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dates importantes</legend>
+        <div class="date-info">
+        <div>
+            <label for="birthdate">Date de naissance</label>
+            <input type="date" id="birthdate" name="birthdate" />
+        </div>
+        <div>
+            <label for="registration-datetime">Date et heure d'inscription</label>
+            <input type="datetime-local" id="registration-datetime" name="registration-datetime" />
+        </div>
+        <div>
+            <label for="academic-year">Année universitaire</label>
+            <input type="month" id="academic-year" name="academic-year" />
+        </div>
+        <div>
+            <label for="registration-week">Semaine d'inscription</label>
+            <input type="week" id="registration-week" name="registration-week" />
+        </div>
+        </div>
+        </fieldset>
+
+      <fieldset>
+        <legend>Informations académiques</legend>
+        <label>Genre</label>
+        <div class="radio-group">
+          <input
+            type="radio"
+            id="homme"
+            name="genre"
+            value="Homme"
+            checked
+          />
+          <label for="homme">Homme</label>
+          <input type="radio" id="femme" name="genre" value="Femme" />
+          <label for="femme">Femme</label>
+        </div>
+
+        <label>Domaines d'intérêt</label>
+        <div class="checkbox-group">
+          <input
+            type="checkbox"
+            id="web"
+            name="domaines"
+            value="Développement Web"
+          />
+          <label for="web">Développement Web</label>
+          <input
+            type="checkbox"
+            id="ia"
+            name="domaines"
+            value="Intelligence Artificielle"
+          />
+          <label for="ia">Intelligence Artificielle</label>
+          <input
+            type="checkbox"
+            id="data-science"
+            name="domaines"
+            value="Data Science"
+          />
+          <label for="data-science">Data Science</label>
+          <input
+            type="checkbox"
+            id="cloud"
+            name="domaines"
+            value="Cloud & Data Centers"
+          />
+          <label for="cloud">Cloud & Data Centers</label>
+        </div>
+
+        <label for="niveau">Niveau d'étude</label>
+        <select id="niveau" name="niveau">
+          <option value="">--choisir--</option>
+          <option value="Licence">Licence</option>
+          <option value="Master">Master</option>
+          <option value="Doctorat">Doctorat</option>
+        </select>
+
+        <label for="pays">Pays d'origine</label>
+        <select id="pays" name="pays">
+          <option value="">--choisir--</option>
+          <option value="Maroc">Maroc</option>
+          <option value="France">France</option>
+          <option value="Algérie">Algérie</option>
+          <option value="Tunisie">Tunisie</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Auto-évaluation</legend>
+        <label for="color">Couleur préférée (profil)</label>
+        <input type="color" id="color" name="color" value="#5566ff" />
+
+        <label for="rate">Niveau en informatique</label>
+        <input type="range" id="rate" name="rate" min="0" max="10" value="5" />
+        <p>0 = débutant, 10 = très avancé</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Documents à fournir</legend>
+        <label for="photo">Photo d'identité</label>
+        <input type="file" id="photo" name="photo" accept=".jpg, .png" />
+
+        <label for="cv">CV (PDF)</label>
+        <input type="file" id="cv" name="cv" accept=".pdf" />
+
+        <label for="code">Code d'inscription</label>
+        <input type="text" id="code" name="code" value="INS-2025" readonly />
+
+        <div class="checkbox-inline">
+          <input type="checkbox" id="accept" name="accept" />
+          <label for="accept">J'accepte le règlement intérieur de l'établissement</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Message</legend>
+        <label for="message">Motivation ou remarque</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="Expliquez brièvement votre motivation..."
+        ></textarea>
+      </fieldset>
+
+      <div class="button-group">
+        <input type="submit" value="Valider l'inscription" class="btn" />
+        <input type="reset" value="Annuler" class="btn" />
+      </div>
+    </form>
+  </body>
+</html>

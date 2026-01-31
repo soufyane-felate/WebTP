@@ -21,10 +21,10 @@ function setOperation(op) {
 }
 
 function calculate() {
-    let result;
     const prev = parseFloat(previousInput);
     const current = parseFloat(currentInput);
     if (isNaN(prev) || isNaN(current)) return;
+    let result;
     switch (operation) {
         case '+':
             result = prev + current;
@@ -57,4 +57,3 @@ function clearDisplay() {
     previousInput = '';
     operation = null;
 }
-
